@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+start() {
+	if tmux has-session -t "=$1" 2>/dev/null; then
+		return
+	fi
+
+	tmux new-session -d -s "$1" -c ~/web/"$1" -n nvim
+	tmux new-window -d -t "=$1:" -c ~/web/"$1" -n server
+	tmux send-keys -t "=$1:nvim" nvim Enter
+	tmux send-keys -t "=$1:server" 'make dev' Enter
+}
+
+start moria
+until nc -z localhost 8000 2>/dev/null; do
+	sleep 1
+done
+start shire
+
+if [[ -n ${TMUX:-} ]]; then
+	tmux switch-client -t =shire
+else
+	tmux attach-session -t =shire
+fi
