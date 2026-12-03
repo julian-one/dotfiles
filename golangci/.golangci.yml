@@ -2,63 +2,7 @@ version: "2"
 
 run:
   relative-path-mode: gomod
-  modules-download-mode: readonly
 
 formatters:
   enable:
-    - gci
-    - gofumpt
     - goimports
-    - golines
-  settings:
-    gci:
-      sections:
-        - standard
-        - default
-        - localmodule
-
-linters:
-  default: all
-  disable:
-    - depguard
-    - exhaustruct
-    - exhaustruct_v5
-    - godox
-    - gomodguard
-    - ireturn
-    - nlreturn
-    - noinlineerr
-    - nonamedreturns
-    - tagliatelle
-    - testpackage
-    - unqueryvet
-    - varnamelen
-    - wsl
-    - wsl_v5
-  settings:
-    errcheck:
-      check-type-assertions: true
-      check-blank: true
-    gocritic:
-      enable-all: true
-    gosec:
-      config:
-        global:
-          audit: true
-    govet:
-      enable-all: true
-      disable:
-        - fieldalignment
-    nolintlint:
-      require-explanation: true
-      require-specific: true
-    revive:
-      rules:
-        - name: exported
-          disabled: true
-        - name: package-comments
-          disabled: true
-
-issues:
-  max-issues-per-linter: 0
-  max-same-issues: 0

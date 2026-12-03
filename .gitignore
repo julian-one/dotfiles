@@ -1,0 +1,16 @@
+.DS_Store
+*.md
+
+# claude
+claude/*
+!claude/CLAUDE.md
+!claude/settings.json
+!claude/keybindings.json
+!claude/agents/
+!claude/commands/
+!claude/skills/
+# skills downloaded from the claude.ai account, not authored here
+claude/skills/synced/
+
+# tmux
+tmux/*

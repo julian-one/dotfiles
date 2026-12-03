@@ -1,20 +1,12 @@
-vim.pack.add {
-  { src = 'https://github.com/rachartier/tiny-inline-diagnostic.nvim' },
-}
-
-require('tiny-inline-diagnostic').setup {
-  transparent_bg = true,
-}
-
 vim.diagnostic.config {
-  virtual_text = false,
+  virtual_lines = { current_line = true },
   severity_sort = true,
   signs = {
     text = {
-      [vim.diagnostic.severity.ERROR] = '',
-      [vim.diagnostic.severity.WARN] = '',
-      [vim.diagnostic.severity.INFO] = '',
-      [vim.diagnostic.severity.HINT] = '',
+      [vim.diagnostic.severity.ERROR] = 'E',
+      [vim.diagnostic.severity.WARN] = 'W',
+      [vim.diagnostic.severity.INFO] = 'I',
+      [vim.diagnostic.severity.HINT] = 'H',
     },
     numhl = {
       [vim.diagnostic.severity.ERROR] = 'DiagnosticSignError',

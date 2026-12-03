@@ -1,9 +1,6 @@
 vim.pack.add {
   { src = 'https://github.com/nvim-lua/plenary.nvim' },
   { src = 'https://github.com/nvim-telescope/telescope.nvim' },
-  { src = 'https://github.com/nvim-telescope/telescope-fzf-native.nvim' },
-  { src = 'https://github.com/nvim-telescope/telescope-ui-select.nvim' },
-  { src = 'https://github.com/nvim-telescope/telescope-frecency.nvim' },
 }
 
 local telescope = require 'telescope'
@@ -14,7 +11,7 @@ local ignored_paths = { 'node_modules/', '%.git/' }
 telescope.setup {
   defaults = {
     path_display = { 'truncate', 'filename_first' },
-    prompt_prefix = '   ',
+    prompt_prefix = '> ',
     selection_caret = '▍ ',
     entry_prefix = '  ',
     results_title = false,
@@ -26,12 +23,6 @@ telescope.setup {
       height = 0.85,
       horizontal = { preview_width = 0.55 },
     },
-  },
-  extensions = {
-    frecency = {
-      show_filter_column = false,
-    },
-    ['ui-select'] = { require('telescope.themes').get_dropdown() },
   },
   pickers = {
     buffers = { theme = 'dropdown', previewer = false },
@@ -46,15 +37,11 @@ telescope.setup {
   },
 }
 
-telescope.load_extension 'fzf'
-telescope.load_extension 'ui-select'
-telescope.load_extension 'frecency'
-
 vim.keymap.set('n', '<leader>/', builtin.current_buffer_fuzzy_find, { desc = 'Fuzzy find in current buffer' })
 vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = 'Buffers' })
 vim.keymap.set('n', '<leader>gf', builtin.git_files, { desc = 'Git files' })
 
-vim.keymap.set('n', '<leader>s.', function() telescope.extensions.frecency.frecency { workspace = 'CWD' } end, { desc = 'Search frecent files' })
+vim.keymap.set('n', '<leader>s.', function() builtin.oldfiles { only_cwd = true } end, { desc = 'Search recent files' })
 vim.keymap.set('n', '<leader>s/', function() builtin.live_grep { grep_open_files = true } end, { desc = 'Search in open files' })
 vim.keymap.set('n', '<leader>sc', builtin.commands, { desc = 'Search commands' })
 vim.keymap.set('n', '<leader>sd', builtin.diagnostics, { desc = 'Search diagnostics' })

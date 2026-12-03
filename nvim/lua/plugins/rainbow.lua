@@ -1,3 +1,7 @@
+vim.pack.add {
+  { src = 'https://github.com/HiPhish/rainbow-delimiters.nvim' },
+}
+
 vim.g.rainbow_delimiters = {
   highlight = {
     'RainbowDelimiterBlue',
@@ -7,8 +11,4 @@ vim.g.rainbow_delimiters = {
     'RainbowDelimiterYellow',
     'RainbowDelimiterPink',
   },
-}
-
-vim.pack.add {
-  { src = 'https://github.com/HiPhish/rainbow-delimiters.nvim' },
 }

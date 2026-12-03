@@ -2,55 +2,73 @@ vim.pack.add {
   { src = 'https://github.com/nvim-lualine/lualine.nvim' },
 }
 
-local fg = string.format('#%06x', vim.api.nvim_get_hl(0, { name = 'Normal' }).fg)
-local theme = require 'github-theme.util.lualine'(vim.g.colors_name)
-for name, mode in pairs(theme) do
-  if name ~= 'inactive' then
-    local accent = mode.a.bg
-    mode.a = { fg = accent, bg = 'NONE', gui = 'bold' }
-    mode.b = { fg = accent, bg = 'NONE' }
-    mode.c = { fg = fg, bg = 'NONE' }
-  end
+local function hl_fg(name)
+  local fg = vim.api.nvim_get_hl(0, { name = name, link = false }).fg
+  return fg and string.format('#%06x', fg) or nil
 end
 
-require('lualine').setup {
-  options = {
-    theme = theme,
-    globalstatus = true,
-    component_separators = '',
-    section_separators = { left = '', right = '' },
-  },
-  sections = {
-    lualine_a = { 'mode' },
-    lualine_b = {
-      'branch',
-      {
-        'diff',
-        source = function()
-          local status = vim.b.gitsigns_status_dict
-          if status then
-            return { added = status.added, modified = status.changed, removed = status.removed }
-          end
-        end,
-        diff_color = {
-          added = 'GitSignsAdd',
-          modified = 'GitSignsChange',
-          removed = 'GitSignsDelete',
-        },
-      },
+-- Transparent theme: no backgrounds, mode shown by accent colour only.
+local function build_theme()
+  local fg = hl_fg 'Normal'
+  local accents = {
+    normal = 'DiagnosticHint',
+    insert = 'DiagnosticOk',
+    visual = 'DiagnosticInfo',
+    replace = 'DiagnosticError',
+    command = 'DiagnosticWarn',
+    terminal = 'DiagnosticOk',
+  }
+  local theme = { inactive = { c = { fg = hl_fg 'Comment' or fg, bg = 'NONE' } } }
+  for mode, hl in pairs(accents) do
+    local accent = hl_fg(hl) or fg
+    theme[mode] = {
+      a = { fg = accent, bg = 'NONE', gui = 'bold' },
+      b = { fg = accent, bg = 'NONE' },
+      c = { fg = fg, bg = 'NONE' },
+    }
+  end
+  return theme
+end
+
+local lsp_progress = ''
+
+vim.api.nvim_create_autocmd('LspProgress', {
+  group = vim.api.nvim_create_augroup('lualine_lsp_progress', { clear = true }),
+  desc = 'show running LSP work in the statusline',
+  callback = function(ev)
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    local value = ev.data.params.value
+    if not client or type(value) ~= 'table' or value.kind == 'end' then
+      lsp_progress = ''
+    else
+      local percent = value.percentage and value.percentage .. '%%' or nil -- %% because 'statusline' rejects a bare %
+      lsp_progress = table.concat(vim.tbl_filter(function(part) return part ~= nil end, { client.name .. ':', value.title, value.message, percent }), ' ')
+    end
+    require('lualine').refresh { place = { 'statusline' } }
+  end,
+})
+
+local function setup()
+  require('lualine').setup {
+    options = {
+      theme = build_theme(),
+      icons_enabled = false,
+      component_separators = '',
+      section_separators = '',
     },
-    lualine_c = {
-      { 'filetype', icon_only = true, separator = '', padding = { left = 1, right = 0 } },
-      { 'filename', path = 1, symbols = { modified = '●', readonly = '' } },
+    sections = {
+      lualine_b = { 'branch', 'diff' },
+      lualine_c = { { 'filename', path = 1 } },
+      lualine_x = { { function() return lsp_progress end, color = 'Comment' }, 'diagnostics' },
+      lualine_y = { 'searchcount' },
     },
-    lualine_x = {
-      {
-        'diagnostics',
-        symbols = { error = ' ', warn = ' ', info = ' ', hint = '󰌵 ' },
-      },
-    },
-    lualine_y = {},
-    lualine_z = { 'location' },
-  },
-  extensions = { 'oil', 'fugitive', 'quickfix' },
-}
+    extensions = { 'oil', 'fugitive', 'quickfix' },
+  }
+end
+
+vim.api.nvim_create_autocmd('ColorScheme', {
+  group = vim.api.nvim_create_augroup('lualine_theme', { clear = true }),
+  desc = 'rebuild lualine theme from the new colorscheme',
+  callback = setup,
+})
+setup()
