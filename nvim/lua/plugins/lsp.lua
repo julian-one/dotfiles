@@ -45,7 +45,8 @@ require('mason-tool-installer').setup {
   },
 }
 
-vim.lsp.document_color.enable(true, nil, { style = 'virtual' })
+-- A string style is used as the swatch text; the 'virtual' default is a Nerd Font glyph (U+F0C8) the font lacks.
+vim.lsp.document_color.enable(true, nil, { style = '■ ' })
 vim.lsp.codelens.enable()
 
 vim.keymap.set('n', '<leader>ch', function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled()) end, { desc = 'Toggle inlay hints' })

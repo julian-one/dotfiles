@@ -14,3 +14,4 @@ claude/skills/synced/
 
 # tmux
 tmux/*
+!tmux/tmux.conf
