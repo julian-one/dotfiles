@@ -23,7 +23,7 @@ vim.o.foldlevel = 99
 
 -- Text display
 vim.o.wrap = false
-vim.o.colorcolumn = '80'
+-- vim.o.colorcolumn = '80'
 vim.o.scrolloff = 10
 vim.o.sidescrolloff = 10
 vim.o.list = true

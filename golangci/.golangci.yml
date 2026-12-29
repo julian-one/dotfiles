@@ -3,6 +3,14 @@ version: "2"
 run:
   relative-path-mode: gomod
 
+linters:
+  enable:
+    - testifylint
+  settings:
+    errcheck:
+      exclude-functions:
+        - (io.Closer).Close
+
 formatters:
   enable:
     - goimports
