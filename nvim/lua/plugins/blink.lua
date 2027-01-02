@@ -15,12 +15,9 @@ require('blink.cmp').setup {
       draw = {
         treesitter = { 'lsp' },
         gap = 2,
-        columns = { { 'label', 'label_description', gap = 1 }, { 'kind' } },
+        columns = { { 'label', 'label_description', gap = 1 }, { 'kind_icon', 'kind', gap = 1 } },
       },
     },
-  },
-  sources = {
-    default = { 'lsp', 'path', 'snippets', 'buffer' },
   },
   signature = { enabled = true },
 }

@@ -10,11 +10,6 @@ return {
         compositeLiteralTypes = true,
         functionTypeParameters = true,
       },
-      codelenses = {
-        run_govulncheck = true,
-        test = true,
-        generate = true,
-      },
     },
   },
 }

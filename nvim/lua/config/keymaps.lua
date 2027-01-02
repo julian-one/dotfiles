@@ -5,11 +5,8 @@ vim.keymap.set({ 'n', 'x' }, '<leader>p', '"+p', { desc = 'Paste from system cli
 
 vim.keymap.set('n', '<C-d>', '<C-d>zz', { desc = 'Half page down (centered)' })
 vim.keymap.set('n', '<C-u>', '<C-u>zz', { desc = 'Half page up (centered)' })
-vim.keymap.set('n', 'n', "<cmd>execute('normal! ' . v:count1 . 'nzzzv')<cr>", { desc = 'Next search result (centered)' })
-vim.keymap.set('n', 'N', "<cmd>execute('normal! ' . v:count1 . 'Nzzzv')<cr>", { desc = 'Previous search result (centered)' })
+vim.keymap.set('n', 'n', 'nzzzv', { desc = 'Next search result (centered)' })
+vim.keymap.set('n', 'N', 'Nzzzv', { desc = 'Previous search result (centered)' })
 
 vim.keymap.set('x', '<', '<gv', { desc = 'Indent left' })
 vim.keymap.set('x', '>', '>gv', { desc = 'Indent right' })
-
-vim.keymap.set('x', 'K', ":m '<-2<CR>gv=gv", { silent = true, desc = 'Move selection up' })
-vim.keymap.set('x', 'J', ":m '>+1<CR>gv=gv", { silent = true, desc = 'Move selection down' })

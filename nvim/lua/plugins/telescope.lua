@@ -11,7 +11,6 @@ local ignored_paths = { 'node_modules/', '%.git/' }
 telescope.setup {
   defaults = {
     path_display = { 'truncate', 'filename_first' },
-    prompt_prefix = '> ',
     selection_caret = '▍ ',
     entry_prefix = '  ',
     results_title = false,
@@ -28,7 +27,7 @@ telescope.setup {
     buffers = { theme = 'dropdown', previewer = false },
     live_grep = {
       file_ignore_patterns = ignored_paths,
-      additional_args = function(_) return { '--hidden' } end,
+      additional_args = function(_) return { '--hidden', '--glob', '!.git/' } end,
     },
     find_files = {
       file_ignore_patterns = ignored_paths,

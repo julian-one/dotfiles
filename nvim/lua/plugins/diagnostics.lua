@@ -2,12 +2,6 @@ vim.diagnostic.config {
   virtual_lines = { current_line = true },
   severity_sort = true,
   signs = {
-    text = {
-      [vim.diagnostic.severity.ERROR] = 'E',
-      [vim.diagnostic.severity.WARN] = 'W',
-      [vim.diagnostic.severity.INFO] = 'I',
-      [vim.diagnostic.severity.HINT] = 'H',
-    },
     numhl = {
       [vim.diagnostic.severity.ERROR] = 'DiagnosticSignError',
       [vim.diagnostic.severity.WARN] = 'DiagnosticSignWarn',

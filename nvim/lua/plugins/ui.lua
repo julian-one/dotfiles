@@ -5,7 +5,7 @@ vim.pack.add {
 }
 
 require('guess-indent').setup {}
-require('markview').setup(require('markview.presets').no_nerd_fonts)
+require('markview').setup {}
 require('modicator').setup {
   highlights = {
     defaults = { bold = true },

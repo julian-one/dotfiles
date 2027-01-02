@@ -4,7 +4,11 @@ vim.pack.add {
 }
 
 require('oil').setup {
-  columns = {},
+  watch_for_changes = true,
+  keymaps = {
+    ['<C-h>'] = false,
+    ['<C-l>'] = false,
+  },
   win_options = {
     signcolumn = 'yes:2',
     number = false,
@@ -17,9 +21,9 @@ require('oil').setup {
 }
 
 require('oil-git-status').setup {
+  show_ignored = false,
   symbols = {
     index = {
-      ['!'] = ' ',
       ['?'] = ' ',
       ['A'] = '+',
       ['C'] = '+',
@@ -28,11 +32,8 @@ require('oil-git-status').setup {
       ['R'] = '→',
       ['T'] = '~',
       ['U'] = '!',
-      [' '] = ' ',
     },
     working_tree = {
-      ['!'] = ' ',
-      ['?'] = '?',
       ['A'] = '+',
       ['C'] = '+',
       ['D'] = '-',
@@ -40,7 +41,6 @@ require('oil-git-status').setup {
       ['R'] = '→',
       ['T'] = '~',
       ['U'] = '!',
-      [' '] = ' ',
     },
   },
 }

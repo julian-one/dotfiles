@@ -9,6 +9,6 @@ vim.g.rainbow_delimiters = {
     'RainbowDelimiterViolet',
     'RainbowDelimiterGreen',
     'RainbowDelimiterYellow',
-    'RainbowDelimiterPink',
+    'RainbowDelimiterCyan',
   },
 }

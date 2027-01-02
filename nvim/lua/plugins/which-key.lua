@@ -6,7 +6,6 @@ local which_key = require 'which-key'
 
 which_key.setup {
   preset = 'helix',
-  icons = { mappings = false, rules = false },
 }
 
 which_key.add {

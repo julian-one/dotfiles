@@ -30,36 +30,23 @@ local function build_theme()
   return theme
 end
 
-local lsp_progress = ''
-
-vim.api.nvim_create_autocmd('LspProgress', {
-  group = vim.api.nvim_create_augroup('lualine_lsp_progress', { clear = true }),
-  desc = 'show running LSP work in the statusline',
-  callback = function(ev)
-    local client = vim.lsp.get_client_by_id(ev.data.client_id)
-    local value = ev.data.params.value
-    if not client or type(value) ~= 'table' or value.kind == 'end' then
-      lsp_progress = ''
-    else
-      local percent = value.percentage and value.percentage .. '%%' or nil -- %% because 'statusline' rejects a bare %
-      lsp_progress = table.concat(vim.tbl_filter(function(part) return part ~= nil end, { client.name .. ':', value.title, value.message, percent }), ' ')
-    end
-    require('lualine').refresh { place = { 'statusline' } }
-  end,
+vim.api.nvim_create_autocmd('Progress', {
+  group = vim.api.nvim_create_augroup('lualine_progress', { clear = true }),
+  desc = 'refresh statusline when progress updates',
+  callback = function() require('lualine').refresh { place = { 'statusline' } } end,
 })
 
 local function setup()
   require('lualine').setup {
     options = {
       theme = build_theme(),
-      icons_enabled = false,
       component_separators = '',
       section_separators = '',
     },
     sections = {
       lualine_b = { 'branch', 'diff' },
       lualine_c = { { 'filename', path = 1 } },
-      lualine_x = { { function() return lsp_progress end, color = 'Comment' }, 'diagnostics' },
+      lualine_x = { { function() return vim.ui.progress_status():gsub('%%', '%%%%') end, color = 'Comment' }, 'diagnostics' },
       lualine_y = { 'searchcount' },
     },
     extensions = { 'oil', 'fugitive', 'quickfix' },
