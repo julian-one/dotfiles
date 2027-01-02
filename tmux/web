@@ -1,0 +1,20 @@
+#!/bin/sh
+
+for session in moria shire; do
+	tmux has-session -t "=$session" 2>/dev/null && continue
+	dir="$HOME/web/$session"
+
+	tmux new-session -d -s "$session" -n editor -c "$dir"
+	tmux send-keys -t "=$session:editor" 'nvim .' Enter
+
+	tmux new-window -d -t "=$session" -n server -c "$dir"
+	tmux send-keys -t "=$session:server" 'make dev' Enter
+
+	tmux new-window -d -t "=$session" -n shell -c "$dir"
+done
+
+if [ -n "$TMUX" ]; then
+	tmux switch-client -t "=shire"
+else
+	tmux attach-session -t "=shire"
+fi
